@@ -1,0 +1,20 @@
+{
+  "database": {
+    "host": "${DB_HOST:-localhost}",
+    "port": "${DB_PORT:-5432}",
+    "name": "myapp_${NODE_ENV:-development}"
+  },
+  "server": {
+    "debug": true,
+    "workers": 4,
+    "allowed_hosts": ["localhost", "127.0.0.1"]
+  },
+  "cache": {
+    "url": "${CACHE_URL:-redis://localhost:6379}",
+    "ttl": 300
+  },
+  "logging": {
+    "level": "${LOG_LEVEL:-INFO}",
+    "format": "json"
+  }
+}

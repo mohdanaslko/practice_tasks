@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Application Configuration Schema",
+  "type": "object",
+  "required": ["database", "server"],
+  "properties": {
+    "database": {
+      "type": "object",
+      "required": ["host", "port", "name"],
+      "properties": {
+        "host":  { "type": "string", "minLength": 1 },
+        "port":  { "type": ["string", "integer"] },
+        "name":  { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "server": {
+      "type": "object",
+      "required": ["debug", "workers"],
+      "properties": {
+        "debug":         { "type": "boolean" },
+        "workers":       { "type": "integer", "minimum": 1 },
+        "allowed_hosts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "cache": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "ttl": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "properties": {
+        "level":  { "type": "string", "enum": ["DEBUG", "INFO", "WARNING", "ERROR"] },
+        "format": { "type": "string" }
+      }
+    }
+  }
+}
